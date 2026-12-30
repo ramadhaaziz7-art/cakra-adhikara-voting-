@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream-100 text-brown-900 font-body antialiased;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold-500 hover:bg-gold-400 active:bg-gold-600 text-brown-950 font-semibold rounded-xl px-5 py-3 transition-all duration-200 shadow-md shadow-gold-600/20 hover:shadow-lg hover:shadow-gold-600/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+  .btn-outline {
+    @apply border-2 border-gold-500 text-gold-600 hover:bg-gold-50 active:bg-gold-100 font-semibold rounded-xl px-5 py-3 transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-md shadow-brown-900/5 border border-cream-200;
+  }
+  .input {
+    @apply w-full rounded-xl border border-cream-300 bg-cream-50 px-4 py-3 text-brown-900 placeholder-brown-300 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-shadow;
+  }
+  .label {
+    @apply block text-sm font-medium text-brown-700 mb-1.5;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
